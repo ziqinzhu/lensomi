@@ -108,8 +108,8 @@ lensomi/
 ├── social-card.jpg   # 社交分享预览图（1200×630）
 ├── docs/             # README 展示截图
 ├── .nojekyll         # 告诉 GitHub Pages 跳过 Jekyll 构建，原样分发静态文件
-├── LICENSE           # 代码 MIT 许可证 + 第三方二维码库 MIT 许可
-├── NOTICE.md         # 示例照片素材与商标边界声明
+├── LICENSE           # 代码 MIT 许可证（标准原文）
+├── NOTICE.md         # 示例照片素材边界、商标声明与第三方二维码库 MIT 许可
 └── README.md
 ```
 
@@ -123,7 +123,7 @@ lensomi/
 
 - **代码**：MIT License（见 [LICENSE](LICENSE)）。你可以自由使用、修改、分发代码。
 - **内嵌示例摄影作品素材**：不随代码 MIT 授权被单独提取或商用，详见 [NOTICE.md](NOTICE.md)。
-- **第三方二维码生成库**：内嵌了 minified 的 [`qrcode-generator`](https://github.com/kazuhikoarase/qrcode-generator)（v1.4.4，MIT License，Copyright (c) 2009 Kazuhiko Arase），许可声明已完整附于 [LICENSE](LICENSE)。
+- **第三方二维码生成库**：内嵌了 minified 的 [`qrcode-generator`](https://github.com/kazuhikoarase/qrcode-generator)（v1.4.4，MIT License，Copyright (c) 2009 Kazuhiko Arase），许可声明已完整附于 [NOTICE.md](NOTICE.md)。
 
 ---
 ---
@@ -173,4 +173,4 @@ Lensomi models focal length, perspective framing, depth of field, crop factor, a
 
 ### License
 
-Code is released under the [MIT License](LICENSE). Embedded sample photographs are **not** relicensed under MIT for standalone extraction or commercial reuse — see [NOTICE.md](NOTICE.md). Bundled `qrcode-generator` (MIT, Copyright (c) 2009 Kazuhiko Arase) license text is included in [LICENSE](LICENSE).
+Code is released under the [MIT License](LICENSE). Embedded sample photographs are **not** relicensed under MIT for standalone extraction or commercial reuse — see [NOTICE.md](NOTICE.md). Bundled `qrcode-generator` (MIT, Copyright (c) 2009 Kazuhiko Arase) license text is included in [NOTICE.md](NOTICE.md).
