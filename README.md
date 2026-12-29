@@ -175,7 +175,7 @@ When I started learning photography, I honestly couldn't tell what focal length,
 
 ### About Lensomi — a quiet hello from the maker
 
-Click the **LENSOMI** wordmark at the top-left (or the aperture icon on mobile) to open a quiet card with the maker's first-person story, the note *"Craft lives in the details; real technology warms hearts."*, version `v1.0.0`, and signature `ZiQhin Funhouse`. Inside are two non-intrusive buttons — **Star on GitHub** and **Download offline HTML** — that open in new tabs without interrupting your shot. `Esc` closes it and returns focus right where you left off. Every word, tooltip and screen-reader label switches in real time with all **8 languages**.
+Click the **LENSOMI** wordmark at the top-left (or the aperture icon on mobile) to open a quiet card with the maker's first-person story, the note *"Thoughtful craft lives in the details, and true technology brings warmth."*, version `v1.0.0`, and signature `ZiQhin Funhouse`. Inside are two non-intrusive buttons — **Star on GitHub** and **Download offline HTML** — that open in new tabs without interrupting your shot. `Esc` closes it and returns focus right where you left off. Every word, tooltip and screen-reader label switches in real time with all **8 languages**.
 
 ![About Lensomi card](docs/about-en.jpg)
 
