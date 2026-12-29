@@ -2,14 +2,17 @@
 
 **Turn a real lens ring. Feel focal length, bokeh & film looks.**
 
-![Lensomi — 镜头实验室](social-card.jpg)
+![Lensomi 实时演示：机位固定在 5 米外，焦距从 24mm 一步步拉到 120mm](docs/demo.gif)
 
+[![GitHub stars](https://img.shields.io/github/stars/ziqinzhu/lensomi?style=flat-square&color=dcb374)](https://github.com/ziqinzhu/lensomi)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-ziqinzhu.github.io%2Flensomi-dcb374?style=flat-square)](https://ziqinzhu.github.io/lensomi/)
 [![Offline Single File](https://img.shields.io/badge/Offline-v1.0.0%20Standalone%20HTML-2ea043?style=flat-square)](https://github.com/ziqinzhu/lensomi/releases/latest)
 [![Languages](https://img.shields.io/badge/Languages-8-blue?style=flat-square)](#-8-种语言)
 [![License: MIT](https://img.shields.io/badge/Code%20License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
 [在线打开（无需下载 / 免登录）](https://ziqinzhu.github.io/lensomi/) · [下载离线单文件版](https://github.com/ziqinzhu/lensomi/releases/latest) · [English](#english)
+
+*机位固定，只转动焦段——看人物怎样被一步步拉近，看金属镜头环上的刻度怎样跟着转。*
 
 ---
 
@@ -42,7 +45,9 @@
 
 ### 界面导览（保持了原版克制布局）
 
-- **顶部**：品牌标识 · 当前「照片类型」下拉按钮（**语言选项就在这个弹层的最底部**）· 快门声开关 · 保存照片。
+- **顶部**：品牌标识（**点击可打开「关于 Lensomi」卡片**，手机端点击左上角光圈图标即可）· 当前「照片类型」下拉按钮（**语言选项就在这个弹层的最底部**）· 快门声开关 · 保存照片。
+
+![Lensomi — 镜头实验室](social-card.jpg)
 - **画面右上浮动小图标**：锁定/解锁对比、播放演示、网格参考线等快捷工具。
 - **右侧参数区**：焦距、光圈、对焦距离、景深、视角锥图、直方图、详细光学参数（等效焦距、视角、清晰范围、超焦距、背景弥散圆、曝光参考），以及 5 档传感器画幅切换。
 - **底部镜头组件**：金属滚花**焦距环** + 刻字**光圈环** + 画幅切换卡，支持鼠标拖拽、触控滑动与点击刻度。
@@ -92,6 +97,16 @@
 - **显卡兼容性兜底**：需要支持 WebGL2 的现代浏览器（新版 Chrome / Edge / Firefox / Safari）。若浏览器不支持 WebGL2 或显存被系统临时回收，页面会弹出对应语言的说明卡片和一键重载按钮，不会死白屏。
 - **隐私**：没有账号系统、没有统计追踪脚本、没有后端服务器。所有图像渲染与二维码生成均在本地完成；导出的二维码里只编码公开网页参数链接（焦段/光圈等数值），绝不包含你的照片文件。
 
+### 关于 Lensomi 卡片：点一下左上角，和你聊聊心里话
+
+点击左上角的 `LENSOMI` 品牌标识（手机端点击左上角的光圈图标），会弹出一张安静的小卡片——**「关于 Lensomi」**：
+
+- **一段真实的话**：里面写着作者做这个小工具的起因——刚学摄影时，也曾被光圈、焦距、画幅那些数字绕晕；后来才明白，参数不该是门槛，而是帮你看懂光的语言。卡片上印着一句作者很喜欢的话：*“细节见真章，真正的科技温暖人心。”*
+- **两个不打扰的按钮**：**去 GitHub 点个 Star**、**下载离线单文件版**——都在新标签页打开，不会打断你正在调的参数和画面。按 `Esc` 或点击空白处关闭后，焦点会自动回到刚才的位置，接着拍就行。
+- **8 种语言，一字不落**：标题、故事、按钮、页脚，连鼠标悬停提示和屏幕阅读器标签，都会跟随当前语言实时切换——哪怕卡片开着切语言，每一个字也会当场变成你选择的语言。
+
+![关于 Lensomi 卡片实拍](docs/about-zh.jpg)
+
 ### 风格化边界声明（重要）
 
 Lensomi 是一款**用于光学原理学习与直觉训练的交互式模拟器**：
@@ -106,7 +121,7 @@ Lensomi 是一款**用于光学原理学习与直觉训练的交互式模拟器*
 lensomi/
 ├── index.html        # 完整应用（单文件，内嵌全部素材与二维码库）
 ├── social-card.jpg   # 社交分享预览图（1200×630）
-├── docs/             # README 展示截图
+├── docs/             # README 演示动图与预览截图
 ├── .nojekyll         # 告诉 GitHub Pages 跳过 Jekyll 构建，原样分发静态文件
 ├── LICENSE           # 代码 MIT 许可证（标准原文）
 ├── NOTICE.md         # 示例照片素材边界、商标声明与第三方二维码库 MIT 许可
@@ -125,7 +140,12 @@ lensomi/
 - **内嵌示例摄影作品素材**：不随代码 MIT 授权被单独提取或商用，详见 [NOTICE.md](NOTICE.md)。
 - **第三方二维码生成库**：内嵌了 minified 的 [`qrcode-generator`](https://github.com/kazuhikoarase/qrcode-generator)（v1.4.4，MIT License，Copyright (c) 2009 Kazuhiko Arase），许可声明已完整附于 [NOTICE.md](NOTICE.md)。
 
----
+### 如果它刚好帮到了你，欢迎点一颗星 ⭐
+
+做 Lensomi 的起因很简单：我自己刚接触摄影时，也被那些数字绕晕过。如果它帮你搞懂了一点光圈和焦距的搭配、省下了一次盲买器材的钱，或者只是陪你度过了一个安静调色的下午——欢迎来 [GitHub 仓库](https://github.com/ziqinzhu/lensomi) 点一颗 **Star**。
+
+一颗星很轻，但它能让我知道：这个一个人慢慢打磨出来的小工具，真的照亮过别人。也欢迎把它分享给身边正在学摄影的朋友。
+
 ---
 
 <a id="english"></a>
@@ -133,6 +153,8 @@ lensomi/
 ## Lensomi · Lens & Film-Look Lab
 
 An interactive, zero-install camera optics sandbox in your browser. Drag a knurled metal focal-length ring, click the aperture ring, switch sensor formats and film looks, and watch the frame, depth-of-field scale, field-of-view diagram and histogram respond in real time.
+
+[![GitHub stars](https://img.shields.io/github/stars/ziqinzhu/lensomi?style=flat-square&color=dcb374)](https://github.com/ziqinzhu/lensomi)
 
 ### Try it now
 
@@ -150,6 +172,12 @@ When I started learning photography, I honestly couldn't tell what focal length,
 - **Multiple scene types** (portraits, starry sky, landscapes, cityscapes — switch from the top selector) and **15 camera / film looks**.
 - **Split-screen comparison** to lock a reference frame and compare changes side by side.
 - **Polaroid-style photo export**: optionally attach a QR code at the bottom border that encodes the exact lens parameters — anyone scanning it (or opening the link) lands on the exact same setup.
+
+### About Lensomi — a quiet hello from the maker
+
+Click the **LENSOMI** wordmark at the top-left (or the aperture icon on mobile) to open a quiet card with the maker's first-person story, the note *"Craft lives in the details; real technology warms hearts."*, version `v1.0.0`, and signature `ZiQhin Funhouse`. Inside are two non-intrusive buttons — **Star on GitHub** and **Download offline HTML** — that open in new tabs without interrupting your shot. `Esc` closes it and returns focus right where you left off. Every word, tooltip and screen-reader label switches in real time with all **8 languages**.
+
+![About Lensomi card](docs/about-en.jpg)
 
 ### 8 languages, in the exact same clean layout
 
@@ -174,3 +202,11 @@ Lensomi models focal length, perspective framing, depth of field, crop factor, a
 ### License
 
 Code is released under the [MIT License](LICENSE). Embedded sample photographs are **not** relicensed under MIT for standalone extraction or commercial reuse — see [NOTICE.md](NOTICE.md). Bundled `qrcode-generator` (MIT, Copyright (c) 2009 Kazuhiko Arase) license text is included in [NOTICE.md](NOTICE.md).
+
+---
+
+### If Lensomi helped you, a star means a lot ⭐
+
+I built Lensomi for a simple reason: when I first picked up a camera, those numbers confused me too. If it helped focal length or aperture finally click, saved you from a blind gear purchase, or just gave you a quiet afternoon of playing with light — I'd be genuinely grateful for a **Star** on [GitHub](https://github.com/ziqinzhu/lensomi).
+
+A star takes a second to click, and it's how an indie maker knows the thing they built actually reached someone. Feel free to share it with a friend who is learning photography.
