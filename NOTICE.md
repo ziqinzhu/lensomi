@@ -22,8 +22,33 @@
 - **不保证与任何具体镜头、机身或胶片的实际拍摄结果百分百一致。** 实际成像受镜头个体差异、光学结构、镀膜、传感器响应、光源光谱、白平衡、后期处理等多种因素影响。
 - 本工具输出的模拟画面不构成器材选购的绝对评测结论，亦不构成任何投资或专业商业摄影的交付标准。
 
-## 4. 第三方开源组件归属
+## 4. 许可证适用范围与第三方开源组件归属
 
-- 二维码生成库：[`qrcode-generator`](https://github.com/kazuhikoarase/qrcode-generator) v1.4.4
-  - Copyright (c) 2009 Kazuhiko Arase
-  - License: MIT（完整文本已附于根目录 `LICENSE` 文件后半部分）
+- 根目录 `LICENSE` 中的 MIT 许可证适用于 Lensomi 的软件代码（HTML / CSS / JavaScript 逻辑）与文档本身；内嵌示例照片素材按上文第 1 条单独保留权利。
+- 二维码生成库：[`qrcode-generator`](https://github.com/kazuhikoarase/qrcode-generator)（v1.4.4，已内嵌于 `index.html`）
+  - 上游地址：https://github.com/kazuhikoarase/qrcode-generator
+  - 许可证：MIT License，完整许可文本与版权声明如下：
+
+```text
+MIT License
+
+Copyright (c) 2009 Kazuhiko Arase
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
