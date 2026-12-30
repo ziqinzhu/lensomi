@@ -4,11 +4,7 @@
 
 ![Lensomi 实时演示：机位固定在 5 米外，焦距从 24mm 一步步拉到 120mm](docs/demo.gif)
 
-[![GitHub stars](https://img.shields.io/github/stars/ziqinzhu/lensomi?style=flat-square&color=dcb374)](https://github.com/ziqinzhu/lensomi)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-ziqinzhu.github.io%2Flensomi-dcb374?style=flat-square)](https://ziqinzhu.github.io/lensomi/)
-[![Offline Single File](https://img.shields.io/badge/Offline-v1.0.0%20Standalone%20HTML-2ea043?style=flat-square)](https://github.com/ziqinzhu/lensomi/releases/latest)
-[![Languages](https://img.shields.io/badge/Languages-8-blue?style=flat-square)](#-8-种语言)
-[![License: MIT](https://img.shields.io/badge/Code%20License-MIT-yellow.svg?style=flat-square)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/ziqinzhu/lensomi?style=flat-square&color=dcb374)](https://github.com/ziqinzhu/lensomi) [![Live Demo](https://img.shields.io/badge/Live%20Demo-ziqinzhu.github.io%2Flensomi-dcb374?style=flat-square)](https://ziqinzhu.github.io/lensomi/) [![Offline Single File](https://img.shields.io/badge/Offline-v1.0.0%20Standalone%20HTML-2ea043?style=flat-square)](https://github.com/ziqinzhu/lensomi/releases/latest) [![Languages](https://img.shields.io/badge/Languages-8-blue?style=flat-square)](#-8-种语言) [![License: MIT](https://img.shields.io/badge/Code%20License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
 [在线打开（无需下载 / 免登录）](https://ziqinzhu.github.io/lensomi/) · [下载离线单文件版](https://github.com/ziqinzhu/lensomi/releases/latest) · [English](#english)
 
