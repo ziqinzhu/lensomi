@@ -177,6 +177,16 @@ html.i18n .lookh b { flex: 0 0 auto; }
 #qrOptRow { margin: 10px 2px 0; display: flex; align-items: center; font-size: 12.5px; line-height: 1.35; color: var(--mut); }
 #qrOptRow .qr-opt-lab { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
 #qrOptRow input[type="checkbox"] { accent-color: var(--brass); width: 15px; height: 15px; margin: 0; flex: none; cursor: pointer; }
+#saveBox.qr-pending #shot { opacity: .58; transition: opacity .18s; }
+#saveBox #dl.qr-disabled, #saveBox.qr-pending #dl { pointer-events: none; opacity: .45; filter: saturate(.3); cursor: progress; }
+#saveBox .act span { flex: 1; min-width: 0; line-height: 1.35; }
+#saveBox #dl { flex: none; white-space: nowrap; }
+@media (max-height: 520px) {
+  #saveBox .card { padding-top: 8px; padding-bottom: 10px; }
+  #saveBox .cardh { height: 32px; margin-bottom: 4px; }
+  #saveBox #shot { max-height: 50vh; }
+  #saveBox .act { margin-top: 8px; }
+}
 /* Embed mode: top bar track collapses, grid areas and wheel positions untouched */
 html.embed .app { grid-template-rows: 0px minmax(0,1fr) var(--sch,0px) auto var(--hx,var(--hb)) auto auto; }
 html.embed .bar { visibility: hidden; pointer-events: none; padding-top: 0; padding-bottom: 0; }
@@ -1724,7 +1734,83 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
 
   // ---------- QR parameter card overlay on original save() ----------
-  let qrEnabled = false, origImg = null, origSrc = '', origHref = '', origDownload = '', lastShotSrc = '', renderedMode = null;
+  const QR_SAVE_T = {
+  "zh-CN": {
+    "qrMaking": "正在附上参数二维码，请稍候…",
+    "qrDoneMobile": "长按图片存相册 · 扫码复现参数",
+    "actHintBase": "手机上长按图片即可存入相册"
+  },
+  "zh-TW": {
+    "qrMaking": "正在附上參數 QR 碼，請稍候…",
+    "qrDoneMobile": "長按圖片存相簿 · 掃碼重現參數",
+    "actHintBase": "手機上長按圖片即可存入相簿"
+  },
+  "en": {
+    "qrMaking": "Adding QR code to your print…",
+    "qrDoneMobile": "Long-press to save · Scan QR",
+    "actHintBase": "On mobile, long-press the image to save"
+  },
+  "ja": {
+    "qrMaking": "QRコードを画像に追加しています…",
+    "qrDoneMobile": "長押しで保存 · QRで再現",
+    "actHintBase": "スマホでは画像を長押しして保存できます"
+  },
+  "ko": {
+    "qrMaking": "QR 코드를 이미지에 추가 중…",
+    "qrDoneMobile": "길게 눌러 저장 · QR로 재현",
+    "actHintBase": "폰에서 이미지를 길게 눌러 저장하세요"
+  },
+  "de": {
+    "qrMaking": "QR-Code wird eingefügt…",
+    "qrDoneMobile": "Halten zum Speichern · QR scannen",
+    "actHintBase": "Auf dem Handy Bild gedrückt halten zum Speichern"
+  },
+  "fr": {
+    "qrMaking": "Ajout du QR code à la photo…",
+    "qrDoneMobile": "Maintenir pour garder · QR",
+    "actHintBase": "Sur mobile, appui long sur l'image pour garder"
+  },
+  "pt": {
+    "qrMaking": "A adicionar o QR code à foto…",
+    "qrDoneMobile": "Segure p/ guardar · Ler QR",
+    "actHintBase": "No telemóvel, toque e segure na imagem"
+  }
+};
+  let qrEnabled = true, origImg = null, origSrc = '', origHref = '', origDownload = '', lastShotSrc = '', renderedMode = null;
+  let qrPending = false, qrStatusTextEl = null;
+  function QRT(key) { return (QR_SAVE_T[currentLang] || QR_SAVE_T.en)[key] || QR_SAVE_T.en[key]; }
+  function isMobileQr() {
+    try { if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return true; } catch (e) {}
+    return (window.innerWidth || 1024) <= 820;
+  }
+  function syncQrRowVisibility() {
+    const row = document.getElementById('qrOptRow');
+    if (row) row.style.display = isMobileQr() ? 'none' : 'flex';
+  }
+  function ensureSaveStatusTextEl() {
+    if (qrStatusTextEl && document.contains(qrStatusTextEl)) return qrStatusTextEl;
+    const box = document.getElementById('saveBox');
+    qrStatusTextEl = box ? box.querySelector('.act span') : null;
+    if (qrStatusTextEl) qrStatusTextEl.setAttribute('data-i18n-skip', '');
+    return qrStatusTextEl;
+  }
+  function updateSaveStatusUi(wantQr) {
+    const box = document.getElementById('saveBox');
+    const shot = document.getElementById('shot');
+    const dl = document.getElementById('dl');
+    const mobile = isMobileQr();
+    const showingQr = !!(wantQr && renderedMode === true && qrBlobUrl && shot && shot.src === qrBlobUrl);
+    const pending = !!(wantQr && !showingQr && origSrc && box && box.classList.contains('on'));
+    qrPending = pending;
+    if (box) box.classList.toggle('qr-pending', pending);
+    if (dl) dl.classList.toggle('qr-disabled', pending);
+    const span = ensureSaveStatusTextEl();
+    if (span) {
+      const next = pending ? QRT('qrMaking') : (wantQr && mobile ? QRT('qrDoneMobile') : QRT('actHintBase'));
+      if (span.textContent !== next) span.textContent = next;
+    }
+  }
+
   const qrCanvasOut = document.createElement('canvas');
 
   function drawRounded(ctx, x, y, w, h, r) {
@@ -1819,32 +1905,43 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return new Promise(res => qrCanvasOut.toBlob(b => res(b), 'image/jpeg', 0.93));
   }
 
-  let qrBusy = false, qrBlobUrl = '', qrSeq = 0;
-  async function refreshSaveModalImage() {
+  let qrBusy = false, qrBlobUrl = '', qrSeq = 0, qrJobKey = '';
+  async function refreshSaveModalImage(force) {
     const box = $('#saveBox'), shot = $('#shot'), dl = $('#dl');
     if (!box || !shot || !dl) return;
     if (!box.classList.contains('on')) {
-      qrSeq++;
-      if (qrBlobUrl) { URL.revokeObjectURL(qrBlobUrl); qrBlobUrl = ''; }
-      origImg = null; lastShotSrc = ''; origSrc = ''; renderedMode = null;
+      if (origSrc || qrBlobUrl || qrJobKey) {
+        qrSeq++; qrJobKey = '';
+        if (qrBlobUrl) { URL.revokeObjectURL(qrBlobUrl); qrBlobUrl = ''; }
+        origImg = null; lastShotSrc = ''; origSrc = ''; renderedMode = null; qrBusy = false;
+        qrPending = false;
+        box.classList.remove('qr-pending');
+        dl.classList.remove('qr-disabled');
+        const span = ensureSaveStatusTextEl();
+        if (span) span.textContent = QRT('actHintBase');
+      }
       return;
     }
-    // Detect new export coming from original save() (never our own QR blob assignment)
-    if (shot.src && shot.src !== lastShotSrc && shot.src !== qrBlobUrl) {
-      lastShotSrc = shot.src;
-      origSrc = shot.src; origHref = dl.getAttribute('href') || shot.src; origDownload = dl.getAttribute('download') || '';
+    syncQrRowVisibility();
+    if (shot.src && shot.src !== origSrc && shot.src !== qrBlobUrl) {
+      origSrc = shot.src;
+      origHref = dl.getAttribute('href') || shot.src;
+      origDownload = dl.getAttribute('download') || '';
       origImg = null; renderedMode = null;
+      qrSeq++; qrJobKey = '';
     }
     if (!origSrc) return;
     dl.setAttribute('download', origDownload);
 
-    const wantQr = qrEnabled;
-    if (renderedMode === wantQr || qrBusy) return;
-    qrBusy = true;
+    const wantQr = isMobileQr() ? true : !!qrEnabled;
+    const jobKey = origSrc + '|' + (wantQr ? '1' : '0');
+    if (!force && jobKey === qrJobKey) { updateSaveStatusUi(wantQr); return; }
+    qrJobKey = jobKey;
     const mySeq = ++qrSeq;
+    qrBusy = true;
+    updateSaveStatusUi(wantQr);
     try {
       if (!wantQr) {
-        // Restore exact original JPEG blob (zero re-compression, byte-identical to original export)
         if (shot.src !== origSrc) { shot.src = origSrc; }
         dl.setAttribute('href', origHref);
         window.__lensLastQrMeta = '';
@@ -1863,18 +1960,34 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (mySeq !== qrSeq || !blob) return;
       if (qrBlobUrl) URL.revokeObjectURL(qrBlobUrl);
       qrBlobUrl = URL.createObjectURL(blob);
+      lastShotSrc = qrBlobUrl;
       shot.src = qrBlobUrl;
       dl.setAttribute('href', qrBlobUrl);
       renderedMode = true;
       window.__lensLastQrMeta = qrCanvasOut.dataset.qrMeta || '';
     } catch (e) {
       console.warn('QR card overlay failed, keeping original export:', e);
+      if (mySeq === qrSeq) {
+        qrJobKey = '';
+        qrPending = false;
+        if (box) box.classList.remove('qr-pending');
+        if (dl) dl.classList.remove('qr-disabled');
+      }
     } finally {
-      qrBusy = false;
+      if (mySeq === qrSeq) {
+        qrBusy = false;
+        updateSaveStatusUi(wantQr);
+      }
     }
   }
 
-  setInterval(refreshSaveModalImage, 220);
+  setInterval(() => { refreshSaveModalImage(false); }, 250);
+  try {
+    const shotMoTarget = document.getElementById('shot');
+    if (shotMoTarget && window.MutationObserver) {
+      new MutationObserver(() => { refreshSaveModalImage(false); }).observe(shotMoTarget, { attributes: true, attributeFilter: ['src'] });
+    }
+  } catch (e) {}
 
   const LENS_T = {
     "zh-CN": {
@@ -2047,6 +2160,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     setM('meta[property="og:description"]', LT('desc'));
     setM('meta[name="twitter:title"]', LT('title'));
     setM('meta[name="twitter:description"]', LT('desc'));
+    try { syncQrRowVisibility(); updateSaveStatusUi(isMobileQr() ? true : !!qrEnabled); } catch (e) {}
   }
 
   function updateLangButtons() {
@@ -2084,7 +2198,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       const row = document.createElement('div');
       row.id = 'qrOptRow';
       row.setAttribute('data-i18n-skip', '');
-      row.innerHTML = `<label class="qr-opt-lab"><input type="checkbox" id="qrToggle"><span id="qrOptTxt"></span></label>`;
+      row.innerHTML = `<label class="qr-opt-lab"><input type="checkbox" id="qrToggle" checked><span id="qrOptTxt"></span></label>`;
       saveCard.insertBefore(row, actRow);
     }
     const brandEl = document.querySelector('.brand');
@@ -2129,6 +2243,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (anchorBox && anchorBox.parentNode) anchorBox.insertAdjacentElement('afterend', ab);
       else document.body.appendChild(ab);
     }
+    syncQrRowVisibility();
+    ensureSaveStatusTextEl();
     refreshLensTexts();
   }
 
@@ -2164,8 +2280,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     const qt = $('#qrToggle');
     if (qt) qt.addEventListener('change', e => {
       qrEnabled = !!e.target.checked;
-      renderedMode = null;
-      refreshSaveModalImage();
+      refreshSaveModalImage(true);
+    });
+    const dlBtn = $('#dl');
+    if (dlBtn) dlBtn.addEventListener('click', e => {
+      const wantQrNow = isMobileQr() ? true : !!qrEnabled;
+      const shotNow = $('#shot');
+      const safe = !wantQrNow || (renderedMode === true && qrBlobUrl && shotNow && shotNow.src === qrBlobUrl);
+      if (!safe || qrPending) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        try { if (typeof toast === 'function') toast(QRT('qrMaking')); } catch (err) {}
+      }
+    }, true);
+    window.addEventListener('resize', () => {
+      syncQrRowVisibility();
+      refreshSaveModalImage(false);
     });
 
     document.addEventListener('pointerdown', e => {
@@ -2297,9 +2427,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       syncUrlNow,
       get qrStatus() {
         return {
-          enabled: qrEnabled, busy: qrBusy, renderedMode, hasImg: !!origImg,
+          enabled: isMobileQr() ? true : qrEnabled, qrEnabledRaw: qrEnabled, isMobile: isMobileQr(),
+          busy: qrBusy, pending: qrPending, renderedMode, hasImg: !!origImg,
           modalOpen: !!($('#saveBox') && $('#saveBox').classList.contains('on')),
           shotH: ($('#shot') && $('#shot').naturalHeight) || 0,
+          origSrc: origSrc,
           meta: window.__lensLastQrMeta || ''
         };
       }
